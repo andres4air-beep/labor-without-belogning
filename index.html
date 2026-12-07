@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Labor Without Belonging</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+/* Layout: an archive reading room — one gallery per view, a numbered route bar of seven stops, object panels set like catalog cards with call numbers. */
+:root{
+  --bg:#eef0ef; --surface:#ffffff; --ink:#18201f; --muted:#56615f; --rule:#cfd6d4;
+  --accent:#1d5a6e; --accent-soft:#dbe8ec; --stamp:#a8322a; --slot:#e3e8e6;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121817; --surface:#1a2221; --ink:#e6ecea; --muted:#9fabaa; --rule:#2f3a39;
+  --accent:#7fb8cb; --accent-soft:#1f3540; --stamp:#e2786e; --slot:#222c2b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121817; --surface:#1a2221; --ink:#e6ecea; --muted:#9fabaa; --rule:#2f3a39;
+  --accent:#7fb8cb; --accent-soft:#1f3540; --stamp:#e2786e; --slot:#222c2b; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:2px}
+
+/* route bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.route{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--rule)}
+.route-inner{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;gap:6px;align-items:center;overflow-x:auto}
+.brand{font-family:var(--display);font-weight:800;font-stretch:80%;font-size:15px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;margin-right:8px;color:var(--ink);text-decoration:none}
+.stop{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--muted);border:1px solid var(--rule);border-radius:3px;padding:3px 8px;white-space:nowrap}
+.stop[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+/* view header */
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:40px 0 6px}
+h1,h2,h3{font-family:var(--display);font-stretch:85%;text-wrap:balance;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,7vw,56px);font-weight:800}
+h2{font-size:clamp(28px,5vw,40px);font-weight:800}
+h3{font-size:21px;font-weight:700}
+.dates{font-family:var(--mono);color:var(--stamp);font-size:14px;margin-top:8px}
+.lede{font-size:19px;max-width:62ch;margin:18px 0 0}
+.question{margin:24px 0 8px;padding:14px 16px;background:var(--accent-soft);border-radius:4px;max-width:62ch}
+.question b{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;display:block;color:var(--accent);font-weight:500}
+p{max-width:65ch}
+
+/* panels */
+.panels{display:grid;gap:28px;margin-top:32px}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:20px;display:grid;gap:14px;min-width:0}
+.panel.text{border-left:4px solid var(--stamp)}
+.panel-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+.callno{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.kind{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--stamp)}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:3px;border:1px solid var(--rule)}
+figcaption{font-size:15px}
+.credit{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.5}
+.credit a{color:var(--muted)}
+details{font-size:14px;color:var(--muted)}
+summary{cursor:pointer;font-family:var(--mono);font-size:12px}
+blockquote{margin:0;padding:4px 0 4px 16px;border-left:2px solid var(--accent);font-style:italic;max-width:60ch}
+
+/* reading connection */
+.connect{margin-top:32px;padding-top:20px;border-top:2px solid var(--ink)}
+.connect h3{margin-bottom:8px}
+
+/* data list */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{border:1px solid var(--rule);border-radius:3px;padding:12px}
+.stat b{display:block;font-family:var(--display);font-size:28px;font-stretch:85%;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+
+/* compare table */
+.table-wrap{overflow-x:auto;margin-top:20px;border:1px solid var(--rule);border-radius:4px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+td:first-child{font-family:var(--display);font-weight:700;font-stretch:85%;font-size:16px}
+
+/* pager */
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:44px}
+.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--rule);background:var(--surface);border-radius:4px;padding:12px 16px;min-width:0;flex:1 1 220px;color:var(--ink)}
+.pager a.next{text-align:right;border-color:var(--accent)}
+.pager small{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pager span{font-family:var(--display);font-weight:700;font-stretch:85%;font-size:18px}
+.start{display:inline-block;margin-top:24px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600;padding:12px 20px;border-radius:4px}
+ol.sources{padding-left:20px;display:grid;gap:10px;font-size:15px}
+ul.plain{padding-left:20px}
+.note{font-size:13px;color:var(--muted)}
+
+@media (prefers-reduced-motion:no-preference){.view:not([hidden]){animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<nav class="route" aria-label="Exhibition sections">
+  <div class="route-inner">
+    <a class="brand" href="#intro">Labor Without Belonging</a>
+    <a class="stop" href="#intro">Intro</a>
+    <a class="stop" href="#gallery-1">1 · Wanted as Workers</a>
+    <a class="stop" href="#gallery-2">2 · The Gate Closes</a>
+    <a class="stop" href="#gallery-3">3 · Replacement Labor</a>
+    <a class="stop" href="#gallery-4">4 · Braceros</a>
+    <a class="stop" href="#gallery-5">5 · H-2A Today</a>
+    <a class="stop" href="#closing">Closing</a>
+    <a class="stop" href="#sources">Sources</a>
+  </div>
+</nav>
+<main class="wrap">
+
+<!-- INTRO -->
+<section class="view" id="v-intro" data-view="intro">
+  <p class="eyebrow">An online exhibition&nbsp;</p>
+  <h1>Labor Without Belonging</h1>
+  <p class="dates">From "coolie" to guest worker, 1850s–today</p>
+  <p class="lede">For more than 150 years, the United States has recruited workers of color for their labor while using immigration law to keep them from staying, settling, or becoming citizens.</p>
+  <div class="question"><b>The question I PROPOSE</b>Who gets to work here, and who gets to stay?</div>
+  <p><strong>The argument:</strong>&nbsp;Guest-worker programs like today's H-2A visa are usually described as a neutral fix for farm labor shortages. I argue they continue an older pattern that began with Chinese exclusion: the economy wants the work, but the law always treats the workers as temporary and removable.</p>
+  <p>The California editor Chester Rowell praised the Chinese worker because he "returns there himself when we no longer need him" (Erika Lee, p. 151). These five galleries follow that idea from the railroads of the 1860s to the farms of 2024.</p>
+  <p><strong>How to use this:</strong>&nbsp;Move through the galleries in order using the buttons at the bottom of each page or the bar at the top. Each gallery opens with a guiding question, shows historical documents and images, and includes a panel on how workers pushed back. It should be about 10-15 minutes.&nbsp;</p>
+  <p><strong>Disclaimer:&nbsp;</strong>Many images in this exhibition were made by employers, newspapers, or government agencies. The workers in them were rarely named and were never asked for consent. The captions say so directly, and each gallery includes a panel on how workers organized and resisted, so they appear as people who acted, not only as subjects.&nbsp;</p>
+  <a class="start" href="#gallery-1">Enter Gallery 1 →</a>
+  <p class="note" style="margin-top:28px">Made for UT primarily Austin undergraduates.&nbsp;</p>
+</section>
+
+<!-- GALLERY 1 -->
+<section class="view" id="v-gallery-1" data-view="gallery-1" hidden="">
+  <p class="eyebrow">Gallery 1 of 5</p>
+  <h2>Wanted as Workers</h2>
+  <p class="dates">1850s – 1882</p>
+  <p class="lede">Before the United States shut Chinese workers out, it went looking for them. Railroads, farms, and factories in the West depended on Chinese labor, and a treaty in 1868 guaranteed their right to come.</p>
+  <div class="question"><b>Guiding question:</b>Why did a country that needed these workers decide they could never belong?</div>
+
+  <div class="panels">
+    <article class="panel">
+      <div class="panel-head"><h3>Building the railroad</h3><span class="callno">LOC 2005682948</span></div>
+      <figure>
+        <img src="images/hart-tunnel-no8.jpg" alt="Black-and-white double photograph of a Chinese railroad worker at the mouth of a rock tunnel, carrying a load on a pole across his shoulder." loading="lazy">
+        <figcaption>Alfred A. Hart, <em>Heading of east portal Tunnel No. 8</em>, c. 1865–1869. Hart was the Central Pacific Railroad's official photographer. A Chinese worker carries debris out of a tunnel cut through the Sierra Nevada. By 1867, an estimated 80 to 90 percent of the Central Pacific's workers were Chinese, yet Hart's photographs rarely name them.</figcaption>
+      </figure>
+      <p class="credit">Library of Congress, Prints and Photographs Division, item 2005682948. Via <a href="https://worldhistorycommons.org/heading-east-portal-tunnel-no-8" target="_blank" rel="noopener">World History Commons</a>.</p>
+      <details><summary>Image description</summary>Black-and-white double photograph of a Chinese railroad worker at the mouth of a rock tunnel, carrying a load on a pole across his shoulder.</details>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head"><h3>An open door: the Burlingame Treaty</h3><span class="callno">1868</span></div>
+      <p>The Burlingame-Seward Treaty guaranteed Chinese people the right of free immigration to the United States. American industrial leaders welcomed it because it secured a steady supply of low-cost labor. The door was open for labor, not citizenship: Chinese immigrants still could not naturalize. In 1880 the treaty was revised, and the 1882 Exclusion Act erased its promise.</p>
+      <p class="credit">U.S. Department of State, Office of the Historian, <a href="https://history.state.gov/milestones/1866-1898/burlingame-seward-treaty" target="_blank" rel="noopener">"The Burlingame-Seward Treaty, 1868."</a></p>
+    </article>
+
+    <article class="panel text">
+      <div class="panel-head"><h3>Workers pushed back: the strike of 1867</h3><span class="kind">Resistance</span></div>
+      <p>On June 25, 1867, about 5,000 Chinese workers in the Sierra Nevada put down their tools. They earned $31–35 a month and paid for their own food and lodging, while white workers earned $40. They demanded equal pay and shorter workdays. After eight days, Central Pacific director Charles Crocker cut off their food and supplies, and they were forced to return without gains. It was one of the largest strikes of its era.</p>
+      <p class="credit">NBC News, <a href="https://www.nbcnews.com/news/asian-america/150-years-ago-chinese-railroad-workers-staged-era-s-largest-n774901" target="_blank" rel="noopener">"150 Years Ago, Chinese Railroad Workers Staged the Era's Largest Labor Strike"</a> (2017).</p>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head"><h3>Essential and unwelcome</h3><span class="callno">Harper's Weekly · Feb. 18, 1871</span></div>
+      <figure>
+        <img src="images/nast-chinese-question-1871.jpg" alt="Political cartoon of Columbia, a woman symbolizing America, resting her hand on the head of a seated Chinese man while she faces down an angry mob carrying clubs. The wall behind them is covered in posters with anti-Chinese slurs." loading="lazy">
+        <figcaption>Thomas Nast, <em>The Chinese Question</em>, 1871. By 1871, Chinese laborers made half of California's boots and shoes, and by 1882 they were 50 to 75 percent of farm labor in some counties (Lee, p. 145). As jobs grew scarce, opponents called them "coolies" who lived on "rice and rats."&nbsp;</figcaption>
+      </figure>
+      <p class="credit">New York Public Library, via <a href="https://dp.la/primary-source-sets/early-chinese-immigration-to-the-us/sources/87" target="_blank" rel="noopener">Digital Public Library of America</a>.</p>
+      <details><summary>Image description</summary>Political cartoon of Columbia, a woman symbolizing America, resting her hand on the head of a seated Chinese man while she faces down an angry mob carrying clubs. The wall behind them is covered in posters with anti-Chinese slurs.</details>
+    </article>
+  </div>
+
+  <div class="connect">
+    <h3>What this gallery shows</h3>
+    <p>David Ruccio writes that U.S. capitalism "required vast international migrations of laborers" (p. 35). Gallery 1 shows that demand at work. Erika Lee shows what came next: the same workers were recast as "permanently alien" and "incapable of assimilating" (p. 147).</p>
+  </div>
+  <nav class="pager" aria-label="Gallery navigation"><a href="#intro"><small>← Back</small><span>Introduction</span></a><a class="next" href="#gallery-2"><small>Next →</small><span>Gallery 2: The Gate Closes</span></a></nav>
+</section>
+
+<!-- GALLERY 2 -->
+<section class="view" id="v-gallery-2" data-view="gallery-2" hidden="">
+  <p class="eyebrow">Gallery 2 of 5</p>
+  <h2>The Gate Closes</h2>
+  <p class="dates">1882 – 1904</p>
+  <p class="lede">The Chinese Exclusion Act of 1882 suspended the immigration of Chinese laborers. It was the first major U.S. law to restrict immigrants by race, nationality, and class, and Congress renewed and tightened it again and again until it was made permanent in 1904.</p>
+  <div class="question"><b>Guiding question</b>How did exclusion turn workers already living here into "aliens" who had to prove their right to stay?</div>
+
+  <div class="panels">
+    <article class="panel">
+      <div class="panel-head"><h3>The Geary Act</h3><span class="callno">NARA · RG 11 · May 5, 1892</span></div>
+      <figure>
+        <img src="images/geary-act-1892-p1.jpg" alt="First page of the 1892 act of Congress, with a printed heading and handwritten text beginning: An Act to prohibit the coming of Chinese persons into the United States." loading="lazy">
+        <figcaption><em>An Act to Prohibit the Coming of Chinese Persons into the United States</em>, 1892. The Geary Act renewed exclusion for ten years and required every Chinese laborer to register and carry a certificate of residence with a photograph. Anyone found without one was "deemed and adjudged to be unlawfully in the United States" and could be arrested and deported (Lee, p. 157).</figcaption>
+      </figure>
+      <p class="credit">Enrolled Acts and Resolutions of Congress, Record Group 11, National Archives.&nbsp;</p>
+      <details><summary>Image description</summary>First page of the 1892 act of Congress, with a printed heading and handwritten text beginning: An Act to prohibit the coming of Chinese persons into the United States.</details>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head"><h3>Papers for some, but not for others</h3><span class="callno">1882 – 1928</span></div>
+      <p>Chinese immigrants were the first group the federal government required to carry papers. Return certificates for laborers who left and came back were an early version of the passport. Certificates of residence were an early version of the green card. No other immigrants had to prove their lawful residence until 1928.</p>
+      <p>Lee notes that the rule rested on a racist belief, voiced by its sponsor Thomas Geary, that Chinese people could not be told apart from one another. (p 128)</p>
+    </article>
+
+    <article class="panel text">
+      <div class="panel-head"><h3>Workers pushed back: refusing to register</h3><span class="kind">Resistance</span></div>
+      <p>Chinese community organizations urged people not to register, and many refused. The community took the law to the Supreme Court in <em>Fong Yue Ting v. United States</em> (1893). The Court upheld it, ruling that Congress had the power to deport noncitizens.</p>
+      <p class="credit"><a href="https://en.wikipedia.org/wiki/Geary_Act" target="_blank" rel="noopener">Overview of the Geary Act and Fong Yue Ting v. United States</a>. To be checked against a scholarly source before final submission.</p>
+    </article>
+  </div>
+
+  <div class="connect">
+    <h3>What this gallery shows</h3>
+    <p>Lauren Berlant separates formal citizenship, a standing in the law, from the lived sense of belonging. Exclusion made sure Chinese workers had neither. Even people who had lived here for decades now had to prove, with papers, that they were allowed to be here at all.</p>
+  </div>
+  <nav class="pager" aria-label="Gallery navigation"><a href="#gallery-1"><small>← Back</small><span>Gallery 1: Wanted as Workers</span></a><a class="next" href="#gallery-3"><small>Next →</small><span>Gallery 3: Replacement Labor</span></a></nav>
+</section>
+
+<!-- GALLERY 3 -->
+<section class="view" id="v-gallery-3" data-view="gallery-3" hidden="">
+  <p class="eyebrow">Gallery 3 of 5</p>
+  <h2>Replacement Labor</h2>
+  <p class="dates">1890s – 1930s</p>
+  <p class="lede">Excluding Chinese workers did not end the demand for cheap labor. Employers turned to Japanese, South Asian, Filipino, and Mexican workers, and the same arguments were recycled against each new group.</p>
+  <div class="question"><b>Guiding question</b>How was the "coolie" stereotype reused against each new group of workers?</div>
+
+  <div class="panels">
+    <article class="panel">
+      <div class="panel-head"><h3>"The old Chinese stuff"</h3><span class="callno">Lee, pp. 149–151</span></div>
+      <p>San Francisco newspapers warned that the "Japanese were taking the place of the Chinese." In 1892 Denis Kearney, who led the anti-chinese movement under the slogan "The Chinese Must Go!", reused the same slogan against Japanese immigrants, changing only the group it named (Lee, p 150). In the 1920s, a nativist attacking Mexican immigration admitted his argument was "the old Chinese stuff, an echo of the 1870s, word for word!"</p>
+      <blockquote>"The whole Pacific Coast would have been Asiatic in blood today except for the Exclusion Acts. Our whole Southwest will be racially Mexican in three generations unless some similar restriction is placed upon them." — Frederick Russell Burnham (Lee, p. 151)</blockquote>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head"><h3>Sent away during the Depression</h3><span class="callno">Los Angeles · Aug. 20, 1931</span></div>
+      <figure>
+        <img src="images/repatriation-1931.jpg" alt="Black-and-white photograph of a crowd of men, women, and children on a train platform in Los Angeles, waving goodbye." loading="lazy">
+        <figcaption>Relatives and friends wave goodbye to a train carrying people expelled from Los Angeles to Mexico. When the economy collapsed, the workers recruited in the 1920s became unwanted. During the 1930s, Mexicans and Filipinos were singled out for mass deportation and "repatriation."</figcaption>
+      </figure>
+      <p class="credit">NY Daily News Archive. Public domain in the United States (copyright not renewed), via <a href="https://commons.wikimedia.org/wiki/File:Mexican_Repatriation,_1931.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</p>
+      <details><summary>Image description</summary>Black-and-white photograph of a crowd of men, women, and children on a train platform in Los Angeles, waving goodbye.</details>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head"><h3>The law catches up</h3><span class="callno">1917 · 1924 · 1934</span></div>
+      <p>The Immigration Act of 1917 created the "Asiatic Barred Zone," shutting out immigrants from India, Southeast Asia, and the Middle East. The 1924 act excluded nearly all Asians as "aliens ineligible to citizenship." Filipinos were excluded in 1934 (Lee, pp. 154–155).</p>
+    </article>
+
+    <article class="panel text">
+      <div class="panel-head"><h3>Workers pushed back: Oxnard, 1903</h3><span class="kind">Resistance</span></div>
+      <p>In 1903, Japanese and Mexican sugar beet workers in Oxnard, California, formed a joint union, the Japanese-Mexican Labor Association, and went on strike against the contractors who controlled their wages. Workers whom employers had used against each other organized together.</p>
+      <p class="credit">Source to be added from the course collection or a scholarly history before final submission.</p>
+    </article>
+  </div>
+
+  <div class="connect">
+    <h3>What this gallery shows</h3>
+    <p>Omi and Winant call a racial project any effort that links an idea about race to the way resources are distributed. Each new label was a racial project: it justified paying these workers less and removing them when they were no longer needed.</p>
+  </div>
+  <nav class="pager" aria-label="Gallery navigation"><a href="#gallery-2"><small>← Back</small><span>Gallery 2: The Gate Closes</span></a><a class="next" href="#gallery-4"><small>Next →</small><span>Gallery 4: The Bracero Program</span></a></nav>
+</section>
+
+<!-- GALLERY 4 -->
+<section class="view" id="v-gallery-4" data-view="gallery-4" hidden="">
+  <p class="eyebrow">Gallery 4 of 5</p>
+  <h2>The Bracero Program</h2>
+  <p class="dates">1942 – 1964</p>
+  <p class="lede">Ten years after the deportations of the 1930s, a wartime labor shortage brought the government back to Mexico. Under the Bracero Program, the United States and Mexico agreed to send Mexican men north on short-term farm and railroad contracts.</p>
+  <div class="question"><b>Guiding question</b>How did the government turn "workers who leave when we no longer need them" into official policy?</div>
+
+  <div class="panels">
+    <article class="panel">
+      <div class="panel-head"><h3>Crossing for the harvest</h3><span class="callno">NAID 596405 · 1944</span></div>
+      <figure>
+        <img src="images/mexican-laborers-1944.jpg" alt="Black-and-white photograph of several young men and a small boy leaning out of a train window, smiling, two of them making V-for-victory signs." loading="lazy">
+        <figcaption><em>Photograph of Mexican Laborers</em>, 1944. A U.S. Department of Agriculture photographer recorded a family of Mexican laborers who traveled across the border to work the harvest.&nbsp;</figcaption>
+      </figure>
+      <p class="credit">Records of the Office of the Secretary of Agriculture, Record Group 16, National Archives (photo 16-N-6166). Via <a href="https://www.docsteach.org/documents/document/mexican-laborers" target="_blank" rel="noopener">DocsTeach</a>.</p>
+      <details><summary>Image description</summary>Black-and-white photograph of several young men and a small boy leaning out of a train window, smiling, two of them making V-for-victory signs.</details>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head"><h3>Temporary by design</h3><span class="callno">1942 – 1964</span></div>
+      <p>Braceros were contracted to specific employers for a season and were expected to return to Mexico when the contract ended. Part of their wages was withheld for savings accounts in Mexico. Many workers later said they never received that money.</p>
+      <p>The program lasted 22 years. It made official what Chester Rowell had praised: workers who are present for the work and gone when it is done.</p>
+      <p class="credit">More primary sources and oral histories: <a href="https://braceroarchive.org" target="_blank" rel="noopener">Bracero History Archive</a>. Contract and wage details to be confirmed against the archive before final submission.</p>
+    </article>
+
+    <article class="panel text">
+      <div class="panel-head"><h3>Workers pushed back: claiming their wages</h3><span class="kind">Resistance</span></div>
+      <p>Decades later, former braceros organized to recover their withheld wages. Their lawsuits and protests led to a settlement in 2008 that paid some former workers or their families.</p>
+      <p class="credit">Source to be added from the Bracero History Archive before final submission.</p>
+    </article>
+  </div>
+
+  <div class="connect">
+    <h3>What this gallery shows</h3>
+    <p>Ruccio describes capitalism as a system where workers produce more value than they receive. The Bracero Program shows how the law can widen that gap: workers tied to one employer and one season had little power to bargain or complain.</p>
+  </div>
+  <nav class="pager" aria-label="Gallery navigation"><a href="#gallery-3"><small>← Back</small><span>Gallery 3: Replacement Labor</span></a><a class="next" href="#gallery-5"><small>Next →</small><span>Gallery 5: H-2A Today</span></a></nav>
+</section>
+
+<!-- GALLERY 5 -->
+<section class="view" id="v-gallery-5" data-view="gallery-5" hidden="">
+  <p class="eyebrow">Gallery 5 of 5</p>
+  <h2>H-2A Today</h2>
+  <p class="dates">1986 – present</p>
+  <p class="lede">The H-2A visa lets U.S. farms hire foreign workers for seasonal jobs when they cannot find enough domestic workers. It is the largest guest worker program for agriculture, and it has grown quickly.</p>
+  <div class="question"><b>Guiding question</b>Does today's guest worker visa continue "labor without belonging"?</div>
+
+  <div class="panels">
+    <article class="panel">
+      <div class="panel-head"><h3>The numbers, 2024</h3><span class="callno">U.S. DOL · OFLC</span></div>
+      <figure>
+        <img src="images/dol-h2a-fy2024.jpg" alt="First page of the Department of Labor's H-2A statistics report for fiscal year 2024, with tables of applications, top states, top occupations, and top employers." loading="lazy">
+        <figcaption>The Department of Labor's own statistics show how much U.S. agriculture depends on temporary foreign workers.</figcaption>
+      </figure>
+      <div class="stats">
+        <div class="stat"><b>384,900</b><span>H-2A jobs certified in FY2024</span></div>
+        <div class="stat"><b>22,630</b><span>employer applications</span></div>
+        <div class="stat"><b>83%</b><span>were crop, nursery, and greenhouse farmworker jobs</span></div>
+        <div class="stat"><b>FL · GA · CA</b><span>top three states (47,416 · 43,436 · 37,511 jobs)</span></div>
+      </div>
+      <p class="credit">U.S. Department of Labor, Office of Foreign Labor Certification, <a href="https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/H-2A_Selected_Statistics_FY2024_Q4.pdf" target="_blank" rel="noopener">H-2A Selected Statistics, FY2024 Q4</a> (data as of September 30, 2024). Public domain (U.S. government work).</p>
+      <details><summary>Image description</summary>First page of a government statistical report with summary tables of H-2A applications and certified positions.</details>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head"><h3>How the visa works</h3><span class="callno">Created 1986</span></div>
+      <ul class="plain">
+        <li>Workers are hired by a specific employer for a specific season.</li>
+        <li>They must leave the country when the job ends.</li>
+        <li>The visa itself gives no path to permanent residence or citizenship.</li>
+        <li>Employers must provide housing and transportation and pay a set minimum wage for the region.</li>
+      </ul>
+      <p>Growers say they turn to H-2A because they cannot find enough domestic workers, and the program's housing, transportation, and wage rules make it expensive. Those pressures are real. Im asking a different question: why the workers who fill these jobs are never offered a way to stay.</p>
+      <p>Compare this to the 1882 return certificate and the bracero contract. The paperwork has changed. The design, labor that leaves when the work is done, has not.</p>
+    </article>
+
+    <article class="panel text">
+      <div class="panel-head"><h3>Workers pushed back: organizing across borders</h3><span class="kind">Resistance</span></div>
+      <p>H-2A workers have organized despite the risks. In North Carolina, the Farm Labor Organizing Committee won a union contract in 2004 that covered thousands of guest workers, one of the first of its kind.</p>
+    </article>
+  </div>
+
+  <div class="connect">
+    <h3>What this gallery shows</h3>
+    <p>Berlant's distinction between formal and lived citizenship applies directly. H-2A workers are essential to the food system and live here for much of the year, yet they hold no legal path to belong and no political voice in the laws that govern them.</p>
+  </div>
+  <nav class="pager" aria-label="Gallery navigation"><a href="#gallery-4"><small>← Back</small><span>Gallery 4: The Bracero Program</span></a><a class="next" href="#closing"><small>Next →</small><span>Closing: Then and Now</span></a></nav>
+</section>
+
+<!-- CLOSING -->
+<section class="view" id="v-closing" data-view="closing" hidden="">
+  <p class="eyebrow">Closing</p>
+  <h2>Then and Now</h2>
+  <p class="lede">Across 150 years, the groups and the laws changed. The pattern did not: the United States welcomed the work and limited the worker.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Era</th><th>Who was recruited</th><th>Why they were wanted</th><th>How the law limited them</th><th>Could they stay or become citizens?</th></tr></thead>
+      <tbody>
+        <tr><td>1850s–1882</td><td>Chinese workers</td><td>Railroads, mining, farms, factories</td><td>Barred from naturalization; excluded in 1882</td><td>No</td></tr>
+        <tr><td>1882–1904</td><td>Chinese already here</td><td>Their labor stayed in demand</td><td>Registration, residence certificates, deportation</td><td>Only with papers, never as citizens</td></tr>
+        <tr><td>1890s–1930s</td><td>Japanese, South Asian, Filipino, Mexican workers</td><td>"Replacement" labor after exclusion</td><td>Barred Zone, 1924 act, 1930s deportations</td><td>Asians: barred from citizenship. Mexicans: subject to deportation and pressured "repatriation"</td></tr>
+        <tr><td>1942–1964</td><td>Mexican braceros</td><td>Wartime and postwar farm labor</td><td>Seasonal contracts tied to one employer</td><td>No, expected to return</td></tr>
+        <tr><td>1986–today</td><td>H-2A workers (foreign seasonal farmworkers)</td><td>Seasonal farm labor</td><td>Visa tied to one employer and season</td><td>No path through the visa</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="connect">
+    <h3>Back to the argument</h3>
+    <p>The H-2A visa is not a break from the era of exclusion. It is the most recent version of a system that recruits workers for their labor and denies them belonging. Seeing that history changes the question we ask about guest work: not only "Is there a labor shortage?" but "Why do we keep designing work that only some people are allowed to stay for?"</p>
+  </div>
+
+  <div class="connect">
+    <h3>Questions to take with you</h3>
+    <ul class="plain">
+      <li>Which gallery changed how you think about guest-worker programs today?</li>
+      <li>Where in Texas does the economy depend on workers whose legal status keeps them temporary?</li>
+      <li>What would it mean for a labor program to offer belonging as well as work?</li>
+    </ul>
+  </div>
+
+  <div class="connect">
+    <h3>What you can do</h3>
+    <ul class="plain">
+      <li>Read the U.S. Department of Labor's <a href="https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/H-2A_Selected_Statistics_FY2024_Q4.pdf" target="_blank" rel="noopener">H-2A statistics</a> for yourself.</li>
+      <li>Explore workers' own stories in the <a href="https://braceroarchive.org" target="_blank" rel="noopener">Bracero History Archive</a>.</li>
+      <li>Look up farmworker rights and advocacy organizations working in Texas. A verified list will be added before final submission.</li>
+    </ul>
+  </div>
+  <nav class="pager" aria-label="Gallery navigation"><a href="#gallery-5"><small>← Back</small><span>Gallery 5: H-2A Today</span></a><a class="next" href="#sources"><small>Next →</small><span>Sources and credits</span></a></nav>
+</section>
+
+<!-- SOURCES -->
+<section class="view" id="v-sources" data-view="sources" hidden="">
+  <p class="eyebrow">Sources and credits</p>
+  <h2>Sources</h2>
+  <h3 style="margin-top:28px">Course readings</h3>
+  <ol class="sources">
+    <li>Erika Lee, "The Chinese Are Coming. How Can We Stop Them? Chinese Exclusion and the Origins of American Gatekeeping," in <em>Asian American Studies Now</em> (Rutgers University Press, 2010)</li>
+    <li>David F. Ruccio, "Capitalism," in <em>Keywords for American Cultural Studies</em> (NYU Press, 2007)</li>
+    <li>Lauren Berlant, "Citizenship," in <em>Keywords for American Cultural Studies</em> (NYU Press, 2007)</li>
+    <li>Michael Omi and Howard Winant, <em>Racial Formation in the United States</em>, Chapter 4.</li>
+  </ol>
+  <h3 style="margin-top:28px">Archival images and documents</h3>
+  <ol class="sources">
+    <li>Alfred A. Hart, <em>Heading of east portal Tunnel No. 8</em>, c. 1865–1869. Library of Congress, item 2005682948. <a href="https://worldhistorycommons.org/heading-east-portal-tunnel-no-8" target="_blank" rel="noopener">World History Commons</a>.</li>
+    <li>Thomas Nast, <em>The Chinese Question</em>, <em>Harper's Weekly</em>, 1871. New York Public Library. <a href="https://dp.la/primary-source-sets/early-chinese-immigration-to-the-us/sources/87" target="_blank" rel="noopener">DPLA</a>.</li>
+    <li>Act to Prohibit the Coming of Chinese Persons into the United States (Geary Act), May 5, 1892. National Archives, RG 11. <a href="https://www.docsteach.org/documents/document/geary-act" target="_blank" rel="noopener">DocsTeach</a>.</li>
+    <li>"Mexican Repatriation, 1931," NY Daily News Archive. <a href="https://commons.wikimedia.org/wiki/File:Mexican_Repatriation,_1931.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</li>
+    <li>Photograph of Mexican Laborers, 1944. National Archives, NAID 596405. <a href="https://www.docsteach.org/documents/document/mexican-laborers" target="_blank" rel="noopener">DocsTeach</a>.</li>
+    <li>U.S. Department of Labor, OFLC, <a href="https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/H-2A_Selected_Statistics_FY2024_Q4.pdf" target="_blank" rel="noopener">H-2A Selected Statistics, FY2024 Q4</a>.</li>
+  </ol>
+  <h3 style="margin-top:28px">Other sources</h3>
+  <ol class="sources">
+    <li>U.S. Department of State, Office of the Historian, <a href="https://history.state.gov/milestones/1866-1898/burlingame-seward-treaty" target="_blank" rel="noopener">"The Burlingame-Seward Treaty, 1868."</a></li>
+    <li>NBC News, <a href="https://www.nbcnews.com/news/asian-america/150-years-ago-chinese-railroad-workers-staged-era-s-largest-n774901" target="_blank" rel="noopener">"150 Years Ago, Chinese Railroad Workers Staged the Era's Largest Labor Strike,"</a> 2017.</li>
+    <li><a href="https://braceroarchive.org" target="_blank" rel="noopener">Bracero History Archive</a>.</li>
+  </ol>
+  <nav class="pager" aria-label="Gallery navigation"><a href="#closing"><small>← Back</small><span>Closing: Then and Now</span></a><a class="next" href="#intro"><small>Start over</small><span>Introduction</span></a></nav>
+</section>
+</main>
+<script id="router">
+(function(){
+  var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
+  var stops = Array.prototype.slice.call(document.querySelectorAll('.stop'));
+  function show(){
+    var name = (location.hash || '#intro').slice(1);
+    if(!document.querySelector('[data-view="'+name+'"]')) name = 'intro';
+    views.forEach(function(v){ v.hidden = v.getAttribute('data-view') !== name; });
+    stops.forEach(function(s){
+      if(s.getAttribute('href') === '#'+name) s.setAttribute('aria-current','page'); else s.removeAttribute('aria-current');
+    });
+    var cur = document.querySelector('.stop[aria-current]'); if(cur && cur.scrollIntoView) cur.scrollIntoView({block:'nearest',inline:'center'});
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', show);
+  show();
+})();
+</script>
+</body>
+</html>
